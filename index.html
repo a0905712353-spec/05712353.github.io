@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERSONAL PORTAL — 星辰品牌入口</title>
+  <meta name="description" content="一個極致華麗、包含穩定備援 Logo、星辰圍繞對話框與雪白狐狸團子桌寵的個人品牌入口網站。">
+  <style>
+    :root {
+      --bg-main: rgba(3, 3, 7, 0.82);
+      --bg-secondary: rgba(10, 10, 20, 0.9);
+      --bg-card: rgba(18, 18, 30, 0.85);
+      --text-primary: #FFFFFF;
+      --text-secondary: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent-gold: #FDE047;
+      --shadow-glow: 0 0 25px rgba(124, 58, 237, 0.18), inset 0 0 15px rgba(255, 255, 255, 0.04);
+    }
+
+    /* 隱藏預設滑鼠指標 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 自訂星星游標與重影軌跡樣式 */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 24px;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out;
+      filter: drop-shadow(0 0 8px #FDE047) drop-shadow(0 0 15px #EAB308);
+    }
+
+    .cursor-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 16px;
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+      animation: trailFade 0.5s forwards linear;
+    }
+
+    @keyframes trailFade {
+      0% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+    }
+
+    /* ================= 3D 雪白狐狸團子桌寵與對話框樣式 ================= */
+    .pet-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 85px;
+      height: 85px;
+      pointer-events: none;
+      z-index: 9995;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+    }
+
+    /* 華麗對話框 (獨立於桌寵容器之外，確保永遠保持正向且不隨桌寵左右鏡像翻轉) */
+    .pet-speech-bubble {
+      position: fixed;
+      transform: translate(-50%, -100%);
+      background: rgba(18, 18, 30, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9996;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(253, 224, 71, 0.25);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      animation: bubbleFloat 2s ease-in-out infinite alternate;
+    }
+
+    .pet-speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid rgba(18, 18, 30, 0.92);
+    }
+
+    @keyframes bubbleFloat {
+      0% { transform: translate(-50%, -100%) translateY(0); }
+      100% { transform: translate(-50%, -100%) translateY(-4px); }
+    }
+
+    .pet-body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F8FAFC 60%, #E2E8F0 100%);
+      border-radius: 50% 50% 48% 48%;
+      position: relative;
+      box-shadow: 
+        inset -8px -8px 20px rgba(203, 213, 225, 0.7),
+        inset 5px 5px 12px rgba(255, 255, 255, 0.95),
+        0 6px 20px rgba(253, 224, 71, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: foxIdle 2.5s ease-in-out infinite;
+    }
+
+    @keyframes foxIdle {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-6px) scaleY(1.02); }
+    }
+
+    .fox-ear-left, .fox-ear-right {
+      position: absolute;
+      top: -12px;
+      width: 24px;
+      height: 32px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+    .fox-ear-left { left: 10px; transform: rotate(-12deg); }
+    .fox-ear-right { right: 10px; transform: rotate(12deg); }
+
+    .fox-ear-left::after, .fox-ear-right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(to bottom, #EF4444, transparent);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .fox-face {
+      position: relative;
+      width: 44px;
+      height: 26px;
+    }
+
+    .fox-eye {
+      position: absolute;
+      top: 5px;
+      width: 7px;
+      height: 9px;
+      background: #0F172A;
+      border-radius: 50%;
+      box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.9);
+      animation: foxBlink 4s infinite;
+    }
+    .fox-eye-left { left: 5px; }
+    .fox-eye-right { right: 5px; }
+
+    @keyframes foxBlink {
+      0%, 96%, 100% { transform: scaleY(1); }
+      98% { transform: scaleY(0.1); }
+    }
+
+    .fox-eyebush-left, .fox-eyebush-right {
+      position: absolute;
+      top: 4px;
+      width: 10px;
+      height: 7px;
+      background: rgba(239, 68, 68, 0.45);
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .fox-eyebush-left { left: 1px; transform: rotate(-15deg); }
+    .fox-eyebush-right { right: 1px; transform: rotate(15deg); }
+
+    .fox-nose {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 4px;
+      background: #0F172A;
+      border-radius: 50%;
+    }
+
+    .fox-mouth {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 5px;
+      border-bottom: 2px solid #0F172A;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .fox-paw-left, .fox-paw-right {
+      position: absolute;
+      bottom: -3px;
+      width: 12px;
+      height: 10px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .fox-paw-left { left: 18px; border-bottom: 4px solid #EF4444; }
+    .fox-paw-right { right: 18px; border-bottom: 4px solid #EF4444; }
+
+    .fox-tail {
+      position: absolute;
+      bottom: 2px;
+      right: -16px;
+      width: 24px;
+      height: 16px;
+      background: #FFFFFF;
+      border-radius: 50% 50% 50% 20px;
+      transform-origin: left center;
+      animation: tailWagFox 1.2s ease-in-out infinite alternate;
+      box-shadow: inset -3px -3px 8px rgba(203, 213, 225, 0.6);
+    }
+
+    .fox-tail::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(to right, transparent, #EF4444);
+      border-radius: 0 50% 50% 0;
+    }
+
+    @keyframes tailWagFox {
+      0% { transform: rotate(-25deg) scaleX(0.9); }
+      100% { transform: rotate(30deg) scaleX(1.1); }
+    }
+
+    .pet-container.running {
+      animation: foxRun 0.35s ease-in-out infinite alternate;
+    }
+    .pet-container.jumping {
+      animation: foxJump 0.5s ease-in-out infinite alternate;
+    }
+    .pet-container.spinning .pet-body {
+      animation: foxSpin 0.4s linear infinite;
+    }
+
+    @keyframes foxRun {
+      0% { transform: translate(-50%, -50%) translateY(0) rotate(-5deg); }
+      100% { transform: translate(-50%, -50%) translateY(-12px) rotate(5deg); }
+    }
+
+    @keyframes foxJump {
+      0% { transform: translate(-50%, -50%) translateY(0) scale(1, 1); }
+      100% { transform: translate(-50%, -50%) translateY(-40px) scale(0.92, 1.08); }
+    }
+
+    @keyframes foxSpin {
+      0% { transform: rotate(0deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1.05); }
+    }
+
+    /* ================= 框線緩緩流動變色特效 ================= */
+    @keyframes colorFlow {
+      0% {
+        border-color: #FDE047;
+        box-shadow: 0 0 15px rgba(253, 224, 71, 0.25), inset 0 0 10px rgba(253, 224, 71, 0.1);
+      }
+      33% {
+        border-color: #9333EA;
+        box-shadow: 0 0 15px rgba(147, 51, 234, 0.25), inset 0 0 10px rgba(147, 51, 234, 0.1);
+      }
+      66% {
+        border-color: #3B82F6;
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.25), inset 0 0 10px rgba(59, 130, 246, 0.1);
+      }
+      100% {
+        border-color: #FDE047;
+        box-shadow: 0 0 15px rgba(253, 224, 71, 0.25), inset 0 0 10px rgba(253, 224, 71, 0.1);
+      }
+    }
+
+    .flow-box {
+      border: 2px solid #FDE047;
+      animation: colorFlow 6s ease-in-out infinite;
+    }
+
+    /* 背景動態影片容器 */
+    .bg-video-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+      background: #020205;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.65) contrast(1.15);
+    }
+
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(15, 12, 41, 0.4) 0%, rgba(2, 2, 5, 0.85) 100%);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: rgba(5, 5, 12, 0.75);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .header-logo-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      perspective: 800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 
+        2px 2px 0px rgba(253, 224, 71, 0.6),
+        4px 4px 0px rgba(217, 119, 6, 0.5),
+        6px 6px 15px rgba(0, 0, 0, 0.8),
+        inset 0 0 10px rgba(255, 255, 255, 0.5);
+      transform-style: preserve-3d;
+      animation: rotate3dFull 10s linear infinite;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #FFFFFF 30%, #FDE047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    /* Profile Panel */
+    .profile-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      height: fit-content;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .profile-avatar-container {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto;
+      perspective: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-gold);
+      box-shadow: 
+        3px 3px 0px rgba(253, 224, 71, 0.7),
+        6px 6px 0px rgba(217, 119, 6, 0.6),
+        9px 9px 25px rgba(0, 0, 0, 0.9),
+        inset 0 0 15px rgba(255, 255, 255, 0.6);
+      transform-style: preserve-3d;
+      animation: rotate3dFull 12s linear infinite;
+    }
+
+    @keyframes rotate3dFull {
+      0% { transform: rotateY(0deg) rotateX(0deg); }
+      25% { transform: rotateY(90deg) rotateX(12deg); }
+      50% { transform: rotateY(180deg) rotateX(0deg); }
+      75% { transform: rotateY(270deg) rotateX(-12deg); }
+      100% { transform: rotateY(360deg) rotateX(0deg); }
+    }
+
+    .profile-names {
+      text-align: center;
+    }
+
+    .profile-names h1 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #FFFFFF 20%, #FDE047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 15px rgba(253, 224, 71, 0.2);
+    }
+
+    .profile-names .chinese-name {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      letter-spacing: 0.1em;
+    }
+
+    .profile-location {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-email-container {
+      text-align: center;
+    }
+
+    .profile-email-link {
+      font-size: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.2s;
+    }
+
+    .profile-email-link:hover {
+      color: var(--accent-gold);
+    }
+
+    .profile-quote {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      background: rgba(10, 10, 20, 0.7);
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent-gold);
+      line-height: 1.6;
+    }
+
+    .profile-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Right Panel */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--accent-gold);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-gold);
+      background: var(--bg-card);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 15px rgba(253, 224, 71, 0.2);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .social-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 28px;
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s, box-shadow 0.35s;
+      cursor: pointer;
+    }
+
+    .social-card:hover {
+      background: rgba(25, 25, 45, 0.92);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(253, 224, 71, 0.25), inset 0 0 20px rgba(253, 224, 71, 0.1);
+    }
+
+    .social-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+    }
+
+    .social-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .social-card-title::after {
+      content: '✦';
+      color: var(--accent-gold);
+      font-size: 14px;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+      margin-left: 8px;
+    }
+
+    .social-card:hover .social-card-title::after {
+      opacity: 1;
+    }
+
+    .social-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .guestbook-container {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-input, .form-textarea {
+      background: rgba(10, 10, 20, 0.8);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.4);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #FDE047 0%, #EAB308 100%);
+      color: #020205;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 0 15px rgba(253, 224, 71, 0.3);
+    }
+
+    .submit-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+    }
+
+    .message-item {
+      background: rgba(10, 10, 20, 0.7);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .message-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .message-date {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .message-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .delete-msg-btn {
+      background: transparent;
+      border: none;
+      color: #F87171;
+      font-size: 12px;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: opacity 0.2s;
+    }
+
+    .delete-msg-btn:hover {
+      opacity: 0.8;
+    }
+
+    .empty-messages {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 36px 0;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+    }
+
+    .about-section p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .metadata-item {
+      background: rgba(10, 10, 20, 0.7);
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    .metadata-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metadata-value {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(2, 2, 5, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 36px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(253, 224, 71, 0.3);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .qr-container {
+      width: 180px;
+      height: 180px;
+      background: rgba(10, 10, 20, 0.9);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(253, 224, 71, 0.15);
+    }
+
+    .qr-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .line-id-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary-modal {
+      background: var(--accent-gold);
+      color: #020205;
+      font-weight: 600;
+    }
+
+    .btn-secondary-modal {
+      background: rgba(10, 10, 20, 0.8);
+      color: var(--text-primary);
+    }
+
+    .modal-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 自訂星星游標與重影動態效果 -->
+  <div id="customCursor" class="custom-cursor">⭐</div>
+
+  <!-- 3D 雪白狐狸團子桌寵與星辰圍繞華麗對話框 -->
+  <div id="petSpeechBubble" class="pet-speech-bubble flow-box">✦ ✧ 歡迎來到我的星辰品牌 ✧ ✦</div>
+  <div id="foxPet" class="pet-container">
+    <div class="pet-body">
+      <div class="fox-ear-left"></div>
+      <div class="fox-ear-right"></div>
+      <div class="fox-face">
+        <div class="fox-eyebush-left"></div>
+        <div class="fox-eyebush-right"></div>
+        <div class="fox-eye fox-eye-left"></div>
+        <div class="fox-eye fox-eye-right"></div>
+        <div class="fox-nose"></div>
+        <div class="fox-mouth"></div>
+      </div>
+      <div class="fox-paw-left"></div>
+      <div class="fox-paw-right"></div>
+      <div class="fox-tail"></div>
+    </div>
+  </div>
+
+  <!-- 背景動態影片 -->
+  <div class="bg-video-container">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="https://www.image2url.com/r2/default/videos/1792553589391-e0ca67f6-3014-4699-ac06-0ddb6a8cdf81.mp4" type="video/mp4">
+      您的瀏覽器不支援影片背景標籤。
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="flow-box">
+    <a href="#" class="header-logo-area">
+      <div class="header-logo-frame">
+        <img id="headerLogo" src="" alt="Logo" class="header-logo-img">
+      </div>
+      <span id="headerBrand" class="header-title">星辰品牌</span>
+    </a>
+    <div class="header-meta">STELLAR PORTAL / 2026</div>
+  </header>
+
+  <main>
+    <!-- Profile Panel -->
+    <aside class="profile-panel flow-box">
+      <div class="profile-avatar-container">
+        <img id="profileAvatar" src="" alt="Avatar" class="profile-avatar">
+      </div>
+      <div class="profile-names">
+        <h1 id="profileName">Yi-Fan Chen</h1>
+        <div id="profileChineseName" class="chinese-name">陳奕帆</div>
+      </div>
+      <div class="profile-location">
+        <span>📍</span>
+        <span id="profileLocation">台中，台灣</span>
+      </div>
+      <div id="profileBio" class="profile-bio">
+        以星辰為引，以混沌為畫，在無垠數位宇宙中雕刻獨一無二的靈魂印記。
+      </div>
+      <div class="profile-email-container">
+        <a id="profileEmail" href="mailto:a0905712353@gmail.com" class="profile-email-link">a0905712353@gmail.com</a>
+      </div>
+      <blockquote class="profile-quote">
+        「人心中仍須保有混沌，才能誕生一顆會跳舞的星。」
+        <cite>— Nietzsche</cite>
+      </blockquote>
+    </aside>
+
+    <!-- Right Panel -->
+    <section class="right-panel">
+      <nav class="tabs-nav">
+        <button class="tab-btn active flow-box" onclick="switchTab('social', event)">社群連結</button>
+        <button class="tab-btn flow-box" onclick="switchTab('guestbook', event)">留言板</button>
+        <button class="tab-btn flow-box" onclick="switchTab('about', event)">關於我</button>
+      </nav>
+
+      <!-- Tab 1: Social Links -->
+      <div id="tab-social" class="tab-content active">
+        <div class="social-grid">
+          <!-- Instagram -->
+          <a id="linkInstagram" href="https://www.instagram.com/yifan3591/" target="_blank" class="social-card flow-box">
+            <div class="social-card-header">
+              <div class="social-icon-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" class="social-icon">
+                <span class="social-card-title">Instagram</span>
+              </div>
+            </div>
+            <span class="social-card-desc">分享生活、攝影與創作內容。</span>
+          </a>
+
+          <!-- Facebook -->
+          <a id="linkFacebook" href="https://www.facebook.com/profile.php?id=100077654268008" target="_blank" class="social-card flow-box">
+            <div class="social-card-header">
+              <div class="social-icon-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook" class="social-icon">
+                <span class="social-card-title">Facebook</span>
+              </div>
+            </div>
+            <span class="social-card-desc">文章、近況與社群分享。</span>
+          </a>
+
+          <!-- Threads -->
+          <a id="linkThreads" href="https://www.threads.net/@yifan3591" target="_blank" class="social-card flow-box">
+            <div class="social-card-header">
+              <div class="social-icon-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Threads_%28app%29_logo.svg" alt="Threads" class="social-icon">
+                <span class="social-card-title">Threads</span>
+              </div>
+            </div>
+            <span class="social-card-desc">日常想法與社群互動。</span>
+          </a>
+
+          <!-- LINE -->
+          <div onclick="openLineModal()" class="social-card flow-box">
+            <div class="social-card-header">
+              <div class="social-icon-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" alt="LINE" class="social-icon">
+                <span class="social-card-title">LINE</span>
+              </div>
+            </div>
+            <span class="social-card-desc">透過 LINE 聯絡。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Guestbook -->
+      <div id="tab-guestbook" class="tab-content">
+        <div class="guestbook-container flow-box">
+          <h3 style="font-size: 18px; font-weight: 600;">訪客留言板</h3>
+          <form class="guestbook-form" onsubmit="handlePostMessage(event)">
+            <div class="form-group">
+              <label class="form-label">姓名</label>
+              <input type="text" id="guestName" class="form-input flow-box" placeholder="請輸入你的姓名" required maxlength="30">
+            </div>
+            <div class="form-group">
+              <label class="form-label">留言內容</label>
+              <textarea id="guestText" class="form-input form-textarea flow-box" placeholder="寫下你的留言..." required maxlength="150" oninput="updateCharCount(this)"></textarea>
+              <div class="form-footer">
+                <span id="charCount" class="char-count">0 / 150</span>
+                <button type="submit" class="submit-btn">送出留言</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="messagesList" class="messages-list">
+            <!-- Messages will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: About Me -->
+      <div id="tab-about" class="tab-content">
+        <div class="about-card flow-box">
+          <div class="about-section">
+            <h3>個人簡介 & 設計理念</h3>
+            <p>你好！這是一個個人品牌入口網站範本。</p>
+            <p style="margin-top: 10px;">你可以在這裡介紹自己的背景、專業、設計理念、興趣或個人品牌故事。</p>
+          </div>
+          <div class="about-section">
+            <h3>關於個人 Logo 識別</h3>
+            <p>介紹你的 Logo 如何結合個人姓名、品牌理念、設計風格或象徵元素。</p>
+          </div>
+          <div class="metadata-grid">
+            <div class="metadata-item flow-box">
+              <div class="metadata-label">設計風格</div>
+              <div class="metadata-value">星辰品牌 / 雙重備援 Logo</div>
+            </div>
+            <div class="metadata-item flow-box">
+              <div class="metadata-label">專業領域</div>
+              <div class="metadata-value">請輸入你的專業領域</div>
+            </div>
+            <div class="metadata-item flow-box">
+              <div class="metadata-label">合作方式</div>
+              <div class="metadata-value">Email / Social Media</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LINE Modal -->
+  <div id="lineModal" class="modal-overlay" onclick="closeLineModalOutside(event)">
+    <div class="modal-card flow-box">
+      <h3 class="modal-title">加入 LINE 好友</h3>
+      <div class="qr-container flow-box">
+        <img id="modalQrImg" src="assets/images/line-qr.png" alt="LINE QR Code" class="qr-img">
+      </div>
+      <div id="modalLineId" class="line-id-text">LINE 連結: https://line.me/ti/p/XZTwBj-kW8</div>
+      <div class="modal-buttons">
+        <button onclick="copyLineId()" class="modal-btn btn-primary-modal flow-box" id="copyBtn">複製連結</button>
+        <button onclick="closeLineModal()" class="modal-btn btn-secondary-modal flow-box">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 星星游標與重影動態效果
+    const cursor = document.getElementById("customCursor");
+    let lastTrailTime = 0;
+
+    // 雪白狐狸桌寵與對話框控制變數
+    const pet = document.getElementById("foxPet");
+    const bubble = document.getElementById("petSpeechBubble");
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let petX = mouseX;
+    let petY = mouseY;
+    let lastMoveTime = Date.now();
+
+    // 星辰圍繞的對話框話語庫清單
+    const speechMessages = [
+      "✦ ✧ 歡迎來到我的星辰品牌 ✧ ✦",
+      "✨ 🐾 今天也要一起探索靈魂軌跡 🐾 ✨",
+      "🌟 ✦ 捕捉到一隻可愛的訪客呢 ✦ 🌟",
+      "🦊 ✧ 隨風而行的靈魂，永不迷失 ✧ 🦊",
+      "💫 ✦ 混沌之中，正誕生著跳舞的星 ✦ 💫",
+      "☕ ✧ 要不要喝杯茶，聽個故事呀 ✧ ☕",
+      "🎨 ✨ 用想像力雕刻獨一無二的世界 ✨ 🎨"
+    ];
+    let currentMsgIndex = 0;
+
+    setInterval(() => {
+      currentMsgIndex = (currentMsgIndex + 1) % speechMessages.length;
+      bubble.style.opacity = 0;
+      setTimeout(() => {
+        bubble.textContent = speechMessages[currentMsgIndex];
+        bubble.style.opacity = 1;
+      }, 300);
+    }, 4500);
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      lastMoveTime = Date.now();
+      
+      cursor.style.left = mouseX + "px";
+      cursor.style.top = mouseY + "px";
+
+      const now = Date.now();
+      if (now - lastTrailTime > 45) {
+        lastTrailTime = now;
+        const trail = document.createElement("div");
+        trail.className = "cursor-trail";
+        trail.innerHTML = "✨";
+        trail.style.left = mouseX + "px";
+        trail.style.top = mouseY + "px";
+        document.body.appendChild(trail);
+
+        setTimeout(() => {
+          trail.remove();
+        }, 500);
+      }
+    });
+
+    function animatePet() {
+      let dx = mouseX - petX;
+      let dy = mouseY - petY;
+      
+      petX += dx * 0.07;
+      petY += dy * 0.07;
+
+      pet.style.left = petX + "px";
+      pet.style.top = (petY - 50) + "px";
+
+      bubble.style.left = petX + "px";
+      bubble.style.top = (petY - 95) + "px";
+
+      if (Math.abs(dx) > 0.5) {
+        if (dx > 0) {
+          pet.style.transform = "translate(-50%, -50%) scaleX(1)";
+        } else {
+          pet.style.transform = "translate(-50%, -50%) scaleX(-1)";
+        }
+      }
+
+      let speed = Math.sqrt(dx * dx + dy * dy);
+      if (speed > 12) {
+        pet.classList.add("running");
+        pet.classList.remove("jumping");
+        if (Math.random() < 0.015) {
+          pet.classList.add("spinning");
+          setTimeout(() => pet.classList.remove("spinning"), 800);
+        }
+      } else {
+        pet.classList.remove("running");
+        if (Date.now() - lastMoveTime > 1500) {
+          if (Math.random() < 0.01) {
+            pet.classList.add("jumping");
+            setTimeout(() => pet.classList.remove("jumping"), 600);
+          }
+        }
+      }
+
+      requestAnimationFrame(animatePet);
+    }
+    requestAnimationFrame(animatePet);
+
+    const STUDENT_CONFIG = {
+      name: "Yi-Fan Chen",
+      chineseName: "陳奕帆",
+      brand: "星辰品牌",
+      location: "台中，台灣",
+      email: "a0905712353@gmail.com",
+      instagram: "https://www.instagram.com/yifan3591/",
+      instagramUsername: "@yifan3591",
+      facebook: "https://www.facebook.com/profile.php?id=100077654268008",
+      facebookUsername: "陳奕帆",
+      threads: "https://www.threads.net/@yifan3591",
+      threadsUsername: "@yifan3591",
+      lineId: "https://line.me/ti/p/XZTwBj-kW8",
+      // 主 Logo 來源 (CDN)
+      logo: "https://cdn.imagetourls.com/uploads/tyImg/10mkun8Jq.jpg",
+      // 備份星辰 Logo (SVG 向量星光圓形圖騰，確保在任何主機或電腦上絕對 100% 永不失效)
+      fallbackLogo: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="starBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4C1D95"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#starBg)" stroke="#FDE047" stroke-width="4"/>
+          <path d="M50 15 L58 38 L82 38 L62 52 L70 75 L50 60 L30 75 L38 52 L18 38 L42 38 Z" fill="#FDE047" filter="url(#glow)"/>
+          <circle cx="50" cy="50" r="8" fill="#FFFFFF" filter="url(#glow)"/>
+        </svg>
+      `),
+      lineQrCode: "assets/images/line-qr.png",
+      bio: "以星辰為引，以混沌為畫，在無垠數位宇宙中雕刻獨一無二的靈魂印記。"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("profileName").textContent = STUDENT_CONFIG.name;
+      document.getElementById("profileChineseName").textContent = STUDENT_CONFIG.chineseName;
+      document.getElementById("profileLocation").textContent = STUDENT_CONFIG.location;
+      document.getElementById("profileBio").textContent = STUDENT_CONFIG.bio;
+      
+      const emailEl = document.getElementById("profileEmail");
+      emailEl.textContent = STUDENT_CONFIG.email;
+      emailEl.href = `mailto:${STUDENT_CONFIG.email}`;
+
+      document.getElementById("headerBrand").textContent = STUDENT_CONFIG.brand;
+      
+      // 設置 Logo 圖片載入與防護機制（自動偵測載入失敗並替換為星辰圖騰）
+      const headerLogoEl = document.getElementById("headerLogo");
+      const profileAvatarEl = document.getElementById("profileAvatar");
+
+      function applyLogoWithFallback(imgElement, mainUrl, fallbackUrl) {
+        imgElement.onerror = function() {
+          if (imgElement.src !== fallbackUrl) {
+            imgElement.src = fallbackUrl;
+          }
+        };
+        imgElement.src = mainUrl;
+      }
+
+      applyLogoWithFallback(headerLogoEl, STUDENT_CONFIG.logo, STUDENT_CONFIG.fallbackLogo);
+      applyLogoWithFallback(profileAvatarEl, STUDENT_CONFIG.logo, STUDENT_CONFIG.fallbackLogo);
+
+      if(STUDENT_CONFIG.lineQrCode) {
+        document.getElementById("modalQrImg").src = STUDENT_CONFIG.lineQrCode;
+      }
+      document.getElementById("modalLineId").textContent = `LINE 連結: ${STUDENT_CONFIG.lineId}`;
+
+      document.getElementById("linkInstagram").href = STUDENT_CONFIG.instagram;
+      document.getElementById("linkFacebook").href = STUDENT_CONFIG.facebook;
+      document.getElementById("linkThreads").href = STUDENT_CONFIG.threads;
+
+      loadMessages();
+    });
+
+    function switchTab(tabName, event) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      event.currentTarget.classList.add("active");
+    }
+
+    function openLineModal() {
+      document.getElementById("lineModal").classList.add("open");
+    }
+
+    function closeLineModal() {
+      document.getElementById("lineModal").classList.remove("open");
+    }
+
+    function closeLineModalOutside(event) {
+      if(event.target.id === "lineModal") {
+        closeLineModal();
+      }
+    }
+
+    function copyLineId() {
+      navigator.clipboard.writeText(STUDENT_CONFIG.lineId).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "已複製";
+        setTimeout(() => {
+          btn.textContent = "複製連結";
+        }, 2000);
+      });
+    }
+
+    function updateCharCount(textarea) {
+      const count = textarea.value.length;
+      document.getElementById("charCount").textContent = `${count} / 150`;
+    }
+
+    function getGuestbook() {
+      try {
+        const data = localStorage.getItem("student_portal_guestbook");
+        return data ? JSON.parse(data) : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveGuestbook(messages) {
+      localStorage.setItem("student_portal_guestbook", JSON.stringify(messages));
+    }
+
+    function loadMessages() {
+      const messages = getGuestbook();
+      const container = document.getElementById("messagesList");
+      
+      if(messages.length === 0) {
+        container.innerHTML = `<div class="empty-messages">目前還沒有留言。</div>`;
+        return;
+      }
+
+      container.innerHTML = messages.map((msg, index) => `
+        <div class="message-item flow-box">
+          <div class="message-header">
+            <span class="message-author">${escapeHtml(msg.name)}</span>
+            <span class="message-date">${msg.date}</span>
+          </div>
+          <div class="message-text">${escapeHtml(msg.text)}</div>
+          <button class="delete-msg-btn" onclick="deleteMessage(${index})">刪除</button>
+        </div>
+      `).join("");
+    }
+
+    function handlePostMessage(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("guestName");
+      const textInput = document.getElementById("guestText");
+
+      const newMessage = {
+        name: nameInput.value.trim(),
+        text: textInput.value.trim(),
+        date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+      };
+
+      const messages = getGuestbook();
+      messages.unshift(newMessage);
+      saveGuestbook(messages);
+
+      nameInput.value = "";
+      textInput.value = "";
+      document.getElementById("charCount").textContent = "0 / 150";
+      loadMessages();
+    }
+
+    function deleteMessage(index) {
+      const messages = getGuestbook();
+      messages.splice(index, 1);
+      saveGuestbook(messages);
+      loadMessages();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
